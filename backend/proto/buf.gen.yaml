@@ -1,0 +1,12 @@
+version: v2
+plugins:
+  - remote: buf.build/grpc/python:v1.80.0
+    out: src/gen
+
+  # grpc/python depends on protocolbuffers/python
+  - remote: buf.build/protocolbuffers/python:v27.3
+    out: src/gen
+
+  # protocolbuffers/python depends on protocolbuffers/pyi
+  - remote: buf.build/protocolbuffers/pyi:v27.3
+    out: src/gen

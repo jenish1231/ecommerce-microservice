@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package ecommerce.brand.v1;
+
+import "ecommerce/common/v1/common.proto";
+
+message Brand {
+  string id = 1;
+  string name = 2;
+  string slug = 3;
+  string logo_url = 4;
+  string created_at = 5;
+}
+
+message GetBrandDetailResponse {
+  string id = 1;
+  string name = 2;
+  string slug = 3;
+  string logo_url = 4;
+  string created_at = 5;
+}
+
+message GetBrandDetailRequest {
+  string brand_id = 1;
+}
+
+message GetBrandListResponse {
+  repeated GetBrandDetailResponse brands = 1;
+  ecommerce.common.v1.Meta meta = 2;
+}
+
+message GetBrandListRequest {}
+
+service BrandService {
+  rpc GetBrandDetail(GetBrandDetailRequest) returns (GetBrandDetailResponse);
+
+  rpc GetBrandList(GetBrandListRequest) returns (GetBrandListResponse);
+}

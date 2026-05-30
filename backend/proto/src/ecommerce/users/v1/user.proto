@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package ecommerce.users.v1;
+
+import "ecommerce/common/v1/common.proto";
+import "ecommerce/products/v1/product.proto";
+
+message User {
+  string id = 1;
+  string email = 2;
+  string phone = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string status = 6;
+  bool email_verified = 7;
+  bool phone_verified = 8;
+  string avatar_url = 9;
+  string timezone = 10;
+  string created_at = 11;
+  string updated_at = 12;
+}
+
+message GetUserListResponse {
+  repeated User users = 1;
+  ecommerce.common.v1.Meta meta = 2;
+}
+
+message GetUserListRequest {}
+
+message GetUserDetailRequest {
+  string user_id = 1;
+}
+
+message GetUserDetailResponse {
+  string id = 1;
+  string email = 2;
+  string phone = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string status = 6;
+  bool email_verified = 7;
+  bool phone_verified = 8;
+  string avatar_url = 9;
+  string timezone = 10;
+  string created_at = 11;
+  string updated_at = 12;
+}
+
+service UserService {
+  rpc GetUserList(GetUserListRequest) returns (GetUserListResponse);
+
+  rpc GetUserDetail(GetUserDetailRequest) returns (GetUserDetailResponse);
+}

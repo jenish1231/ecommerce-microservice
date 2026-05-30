@@ -1,0 +1,3482 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "no-git-repo",
+  "generatedAt": "2026-05-30T02:51:05.674Z",
+  "files": {
+    ".understand-anything/.understandignore": {
+      "filePath": ".understand-anything/.understandignore",
+      "contentHash": "882d49a3f6397d5697ab1118f7530f6442fa49fc0242493a3e8c769adb9263ea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "backend/checkout-service/Dockerfile": {
+      "filePath": "backend/checkout-service/Dockerfile",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/.python-version": {
+      "filePath": "backend/gateway/.python-version",
+      "contentHash": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "backend/gateway/dependencies.py": {
+      "filePath": "backend/gateway/dependencies.py",
+      "contentHash": "492d597173fc8c585f784f30dce4397024a5291b17519ce6583ea94397cfe24c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "Depends"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1.brand_pb2_grpc",
+          "specifiers": [
+            "BrandServiceStub"
+          ]
+        },
+        {
+          "source": "ecommerce.users.v1",
+          "specifiers": [
+            "UserServiceStub"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "ProductServiceStub"
+          ]
+        },
+        {
+          "source": "grpc_clients",
+          "specifiers": [
+            "get_brand_stub",
+            "get_product_stub",
+            "get_user_stub"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/grpc_clients.py": {
+      "filePath": "backend/gateway/grpc_clients.py",
+      "contentHash": "f1e27ad7dbecb5b4e256eef530bb895b379aa9f8983c900a2626b8417690f70a",
+      "functions": [
+        {
+          "name": "open_channels",
+          "params": [
+            "service_addresses"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "close_channels",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "get_brand_stub",
+          "params": [],
+          "returnType": "BrandServiceStub",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "get_user_stub",
+          "params": [],
+          "returnType": "UserServiceStub",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "get_product_stub",
+          "params": [],
+          "returnType": "ProductServiceStub",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "grpc_error_to_http",
+          "params": [
+            "exc"
+          ],
+          "returnType": "HTTPException",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "HTTPException"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "AioRpcError"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1.brand_pb2_grpc",
+          "specifiers": [
+            "BrandServiceStub"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "ProductServiceStub"
+          ]
+        },
+        {
+          "source": "ecommerce.users.v1",
+          "specifiers": [
+            "UserServiceStub"
+          ]
+        }
+      ],
+      "exports": [
+        "open_channels",
+        "close_channels",
+        "get_brand_stub",
+        "get_user_stub",
+        "get_product_stub",
+        "grpc_error_to_http"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/main.py": {
+      "filePath": "backend/gateway/main.py",
+      "contentHash": "7e53133491595ace252b25b289c4571e3f1970fbacf98ec31318b7dd00dc0f5a",
+      "functions": [
+        {
+          "name": "watch_instance_changes",
+          "params": [
+            "service_name"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "sync_services",
+          "params": [
+            "children"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "lifespan",
+          "params": [
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "defaultdict"
+          ]
+        },
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "asynccontextmanager"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "FastAPI"
+          ]
+        },
+        {
+          "source": "grpc_clients",
+          "specifiers": [
+            "open_channels",
+            "close_channels"
+          ]
+        },
+        {
+          "source": "routers",
+          "specifiers": [
+            "brands",
+            "users",
+            "products"
+          ]
+        },
+        {
+          "source": "kazoo.client",
+          "specifiers": [
+            "KazooClient"
+          ]
+        }
+      ],
+      "exports": [
+        "watch_instance_changes",
+        "sync_services",
+        "lifespan"
+      ],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/Makefile": {
+      "filePath": "backend/gateway/Makefile",
+      "contentHash": "317f2e171063c82ce197a78f57eab19af833e6c64a217381747b360b84152b12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/pyproject.toml": {
+      "filePath": "backend/gateway/pyproject.toml",
+      "contentHash": "16898a697fbfcd4f117eba4528215463f8e0f23fe388c2ce123e67529dacfbf1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/README.md": {
+      "filePath": "backend/gateway/README.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/routers/__init__.py": {
+      "filePath": "backend/gateway/routers/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/routers/brands.py": {
+      "filePath": "backend/gateway/routers/brands.py",
+      "contentHash": "0b2b756344d63ccf6a757885ca11da968fd6147775d86688b54a44b37b254683",
+      "functions": [
+        {
+          "name": "list_brands",
+          "params": [
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "get_brand",
+          "params": [
+            "brand_id",
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter"
+          ]
+        },
+        {
+          "source": "google.protobuf.json_format",
+          "specifiers": [
+            "MessageToDict"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "AioRpcError"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1.brand_pb2",
+          "specifiers": [
+            "GetBrandDetailRequest",
+            "GetBrandListRequest"
+          ]
+        },
+        {
+          "source": "dependencies",
+          "specifiers": [
+            "BrandStub"
+          ]
+        },
+        {
+          "source": "grpc_clients",
+          "specifiers": [
+            "grpc_error_to_http"
+          ]
+        }
+      ],
+      "exports": [
+        "list_brands",
+        "get_brand"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/routers/products.py": {
+      "filePath": "backend/gateway/routers/products.py",
+      "contentHash": "de574c5c0721b8ff9545ef40ad467c1aea7c5ff67608078be933d9b468d8196f",
+      "functions": [
+        {
+          "name": "list_products",
+          "params": [
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "get_product_detail",
+          "params": [
+            "product_id",
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "create_product",
+          "params": [
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "CreateProductRequest",
+            "GetProductDetailRequest",
+            "GetProductListRequest"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter"
+          ]
+        },
+        {
+          "source": "google.protobuf.json_format",
+          "specifiers": [
+            "MessageToDict"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "AioRpcError"
+          ]
+        },
+        {
+          "source": "dependencies",
+          "specifiers": [
+            "ProductStub"
+          ]
+        },
+        {
+          "source": "grpc_clients",
+          "specifiers": [
+            "grpc_error_to_http"
+          ]
+        }
+      ],
+      "exports": [
+        "list_products",
+        "get_product_detail",
+        "create_product"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "backend/gateway/routers/users.py": {
+      "filePath": "backend/gateway/routers/users.py",
+      "contentHash": "2774408567fe87ae3d85a521266cd0047f3a7bc46a75ca57422f0000afc9816d",
+      "functions": [
+        {
+          "name": "list_users",
+          "params": [
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "get_user",
+          "params": [
+            "user_id",
+            "stub"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "get_user_products",
+          "params": [
+            "user_id",
+            "user_stub",
+            "brand_stub"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter"
+          ]
+        },
+        {
+          "source": "google.protobuf.json_format",
+          "specifiers": [
+            "MessageToDict"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "AioRpcError"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1.brand_pb2",
+          "specifiers": [
+            "GetBrandListRequest"
+          ]
+        },
+        {
+          "source": "ecommerce.users.v1",
+          "specifiers": [
+            "GetUserDetailRequest",
+            "GetUserListRequest"
+          ]
+        },
+        {
+          "source": "dependencies",
+          "specifiers": [
+            "BrandStub",
+            "UserStub"
+          ]
+        },
+        {
+          "source": "grpc_clients",
+          "specifiers": [
+            "grpc_error_to_http"
+          ]
+        }
+      ],
+      "exports": [
+        "list_users",
+        "get_user",
+        "get_user_products"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "backend/inventory-service/Dockerfile": {
+      "filePath": "backend/inventory-service/Dockerfile",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/order-service/.python-version": {
+      "filePath": "backend/order-service/.python-version",
+      "contentHash": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "backend/order-service/Dockerfile": {
+      "filePath": "backend/order-service/Dockerfile",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/order-service/main.py": {
+      "filePath": "backend/order-service/main.py",
+      "contentHash": "63a5106c4eae0b279127e2ba0fdac204ceeb8499e1120228327d99e811bffe73",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "backend/order-service/pyproject.toml": {
+      "filePath": "backend/order-service/pyproject.toml",
+      "contentHash": "eba81e027f7759ecdc332383b9c95518966a357fae565a180308caf9fb51cf4a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "backend/order-service/README.md": {
+      "filePath": "backend/order-service/README.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/payment-service/Dockerfile": {
+      "filePath": "backend/payment-service/Dockerfile",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/.env": {
+      "filePath": "backend/product-service/.env",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/.python-version": {
+      "filePath": "backend/product-service/.python-version",
+      "contentHash": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "backend/product-service/Dockerfile": {
+      "filePath": "backend/product-service/Dockerfile",
+      "contentHash": "2bebab167d4328f98dae8f7a93e6ada08fe3f9cd93edb8ed7db6bff7f175db74",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/main.py": {
+      "filePath": "backend/product-service/main.py",
+      "contentHash": "82897200fe8326d102efa823a39f82ad88fbf9f8acaf0bf60eb599493e47e73e",
+      "functions": [
+        {
+          "name": "my_job",
+          "params": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "register",
+          "params": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "serve",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid4"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "src.registry",
+          "specifiers": [
+            "register_services"
+          ]
+        },
+        {
+          "source": "kazoo.client",
+          "specifiers": [
+            "KazooClient"
+          ]
+        },
+        {
+          "source": "apscheduler.schedulers.background",
+          "specifiers": [
+            "BackgroundScheduler"
+          ]
+        }
+      ],
+      "exports": [
+        "my_job",
+        "register",
+        "serve"
+      ],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/Makefile": {
+      "filePath": "backend/product-service/Makefile",
+      "contentHash": "00ca0424ff5a6ffb82b2ebb9569ef7067336aec647ae886590d31ba3fcb32958",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/pyproject.toml": {
+      "filePath": "backend/product-service/pyproject.toml",
+      "contentHash": "5629fa089a0a2acafaa493f226de91328a1f7b33eaf8d997194e889d3dc033f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/README.md": {
+      "filePath": "backend/product-service/README.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/seed.sql": {
+      "filePath": "backend/product-service/seed.sql",
+      "contentHash": "1f08a08eaad96bdad20a982f4fe5d8cc833b73cbd197efb265763c1fbb413ca7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/src/core/brands/model.py": {
+      "filePath": "backend/product-service/src/core/brands/model.py",
+      "contentHash": "25da7ebca30f8fc1062648cb1aa0b327032394f7b5ba9a536764df5262156508",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Brand",
+          "methods": [],
+          "properties": [
+            "id",
+            "slug",
+            "name",
+            "logo_url",
+            "created_at"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "DateTime",
+            "String",
+            "Text",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.dialects.postgresql",
+          "specifiers": [
+            "UUID"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column"
+          ]
+        },
+        {
+          "source": "src.db",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "Brand"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/src/core/brands/service.py": {
+      "filePath": "backend/product-service/src/core/brands/service.py",
+      "contentHash": "47fe3626b77a03bbfb42204c157888099848c45e077dd6a274541cfd96401c9e",
+      "functions": [
+        {
+          "name": "_brand_to_response",
+          "params": [
+            "brand"
+          ],
+          "returnType": "GetBrandDetailResponse",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "BrandService",
+          "methods": [
+            "GetBrandDetail",
+            "GetBrandList"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "ServicerContext"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "src.db",
+          "specifiers": [
+            "AsyncSessionLocal"
+          ]
+        },
+        {
+          "source": "src.core.brands.model",
+          "specifiers": [
+            "BrandModel"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1",
+          "specifiers": [
+            "GetBrandDetailRequest",
+            "GetBrandDetailResponse",
+            "GetBrandListResponse",
+            "GetBrandListRequest"
+          ]
+        },
+        {
+          "source": "ecommerce.common.v1",
+          "specifiers": [
+            "Meta"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1",
+          "specifiers": [
+            "BrandServiceServicer"
+          ]
+        }
+      ],
+      "exports": [
+        "_brand_to_response",
+        "BrandService"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/src/core/products/model.py": {
+      "filePath": "backend/product-service/src/core/products/model.py",
+      "contentHash": "f9434379aa0522fb23e2c97f15589278732b6fb55799320ed4f68e33f3ccb60e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LTREE",
+          "methods": [
+            "get_col_spec"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "ProductStatus",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "VariantStatus",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "Category",
+          "methods": [],
+          "properties": [
+            "id",
+            "slug",
+            "name",
+            "description",
+            "path",
+            "image_url",
+            "is_active",
+            "sort_order",
+            "created_at",
+            "updated_at",
+            "products"
+          ],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "Product",
+          "methods": [],
+          "properties": [
+            "id",
+            "sku_prefix",
+            "name",
+            "slug",
+            "description",
+            "short_desc",
+            "category_id",
+            "brand_id",
+            "status",
+            "tags",
+            "attributes",
+            "rating_avg",
+            "rating_count",
+            "is_digital",
+            "requires_shipping",
+            "created_at",
+            "updated_at",
+            "deleted_at",
+            "category",
+            "brand",
+            "variants",
+            "images",
+            "reviews"
+          ],
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "ProductVariant",
+          "methods": [],
+          "properties": [
+            "id",
+            "product_id",
+            "sku",
+            "name",
+            "price",
+            "compare_price",
+            "currency",
+            "weight_grams",
+            "dimensions",
+            "options",
+            "barcode",
+            "status",
+            "sort_order",
+            "created_at",
+            "updated_at",
+            "product",
+            "images"
+          ],
+          "exported": true,
+          "lineCount": 51
+        },
+        {
+          "name": "ProductImage",
+          "methods": [],
+          "properties": [
+            "id",
+            "product_id",
+            "variant_id",
+            "url",
+            "alt_text",
+            "sort_order",
+            "is_primary",
+            "created_at",
+            "product",
+            "variant"
+          ],
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "ProductReview",
+          "methods": [],
+          "properties": [
+            "id",
+            "product_id",
+            "user_id",
+            "order_item_id",
+            "rating",
+            "title",
+            "body",
+            "is_verified",
+            "helpful_count",
+            "is_visible",
+            "created_at",
+            "updated_at",
+            "product"
+          ],
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "PriceRule",
+          "methods": [],
+          "properties": [
+            "id",
+            "code",
+            "description",
+            "discount_type",
+            "discount_value",
+            "min_order_value",
+            "max_uses",
+            "uses_count",
+            "max_uses_per_user",
+            "applies_to",
+            "starts_at",
+            "ends_at",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "enum"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "sa"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "Boolean",
+            "CheckConstraint",
+            "DateTime",
+            "Index",
+            "Integer",
+            "Numeric",
+            "SmallInteger",
+            "String",
+            "Text",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.dialects.postgresql",
+          "specifiers": [
+            "ARRAY",
+            "JSONB",
+            "UUID"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "sqlalchemy.types",
+          "specifiers": [
+            "UserDefinedType"
+          ]
+        },
+        {
+          "source": "src.core.brands.model",
+          "specifiers": [
+            "Brand"
+          ]
+        },
+        {
+          "source": "src.db",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "LTREE",
+        "ProductStatus",
+        "VariantStatus",
+        "Category",
+        "Product",
+        "ProductVariant",
+        "ProductImage",
+        "ProductReview",
+        "PriceRule"
+      ],
+      "totalLines": 358,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/src/core/products/service.py": {
+      "filePath": "backend/product-service/src/core/products/service.py",
+      "contentHash": "224143a5415d75a52af50daed9f649dd3d15d1999734d5f25bb92ecf47e3987b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BrandMapping",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ProductMapping",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "ProductService",
+          "methods": [
+            "GetProductDetail",
+            "GetProductList",
+            "CreateProduct",
+            "UpdateProduct",
+            "DeleteProduct"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 78
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1",
+          "specifiers": [
+            "Brand"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "CreateProductRequest",
+            "CreateProductResponse",
+            "DeleteProductRequest",
+            "DeleteProductResponse",
+            "GetProductDetailRequest",
+            "GetProductDetailResponse",
+            "GetProductListRequest",
+            "GetProductListResponse",
+            "ProductServiceServicer",
+            "UpdateProductRequest",
+            "UpdateProductResponse"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "ServicerContext"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "joinedload"
+          ]
+        },
+        {
+          "source": "src.core.products.model",
+          "specifiers": [
+            "ProductStatus",
+            "ProductModel",
+            "BrandModel"
+          ]
+        },
+        {
+          "source": "src.db",
+          "specifiers": [
+            "AsyncSessionLocal"
+          ]
+        },
+        {
+          "source": "mercator",
+          "specifiers": [
+            "ProtoMapping",
+            "ProtoKey"
+          ]
+        },
+        {
+          "source": "confluent_kafka",
+          "specifiers": [
+            "Producer"
+          ]
+        }
+      ],
+      "exports": [
+        "BrandMapping",
+        "ProductMapping",
+        "ProductService"
+      ],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/src/db.py": {
+      "filePath": "backend/product-service/src/db.py",
+      "contentHash": "b97a4d320111e06f996076ebc4403c6475bac848be6f84f0e15514552377284b",
+      "functions": [
+        {
+          "name": "get_db",
+          "params": [],
+          "returnType": "AsyncGenerator[AsyncSession, Any]",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Base",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "AsyncGenerator"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession",
+            "async_sessionmaker",
+            "create_async_engine"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "DeclarativeBase"
+          ]
+        }
+      ],
+      "exports": [
+        "Base",
+        "get_db"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/src/registry.py": {
+      "filePath": "backend/product-service/src/registry.py",
+      "contentHash": "68a9d9280b76a5bdde87392f9a81d2c995027f27820af078ba0466f2f4139272",
+      "functions": [
+        {
+          "name": "register_services",
+          "params": [
+            "server"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "ecommerce.brand.v1.brand_pb2_grpc",
+          "specifiers": [
+            "add_BrandServiceServicer_to_server"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "add_ProductServiceServicer_to_server"
+          ]
+        },
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "src.core.products.service",
+          "specifiers": [
+            "ProductService"
+          ]
+        },
+        {
+          "source": "src.core.brands.service",
+          "specifiers": [
+            "BrandService"
+          ]
+        }
+      ],
+      "exports": [
+        "register_services"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/table.sql": {
+      "filePath": "backend/product-service/table.sql",
+      "contentHash": "982cb84cf1f8bd4d4e7c7a5e98d1b89a429c9177265c5be72e6d41d555e275e2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 248,
+      "hasStructuralAnalysis": true
+    },
+    "backend/product-service/test.py": {
+      "filePath": "backend/product-service/test.py",
+      "contentHash": "35627fbbf7743c9284ba5c3e8f0f2ba337991bfd8e945126aa6bfd6104e1cd28",
+      "functions": [
+        {
+          "name": "my_watcher",
+          "params": [
+            "data",
+            "stat",
+            "event"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "kazoo.client",
+          "specifiers": [
+            "KazooClient"
+          ]
+        },
+        {
+          "source": "kazoo.client",
+          "specifiers": [
+            "KazooState"
+          ]
+        }
+      ],
+      "exports": [
+        "my_watcher"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/.python-version": {
+      "filePath": "backend/proto/.python-version",
+      "contentHash": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "backend/proto/buf.gen.yaml": {
+      "filePath": "backend/proto/buf.gen.yaml",
+      "contentHash": "8d7d12adab02063853e0121f9938dc37167b70fd8e7917e00e6609756836c0a5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/buf.yaml": {
+      "filePath": "backend/proto/buf.yaml",
+      "contentHash": "18cf3b403ce152205244176da7e52fdba19829c36103a91295cac59ad2aee699",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/Makefile": {
+      "filePath": "backend/proto/Makefile",
+      "contentHash": "5bef8662fb691acf1111a8c48963843f68f2b964fa784c2fdab011c61bf3260e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/pyproject.toml": {
+      "filePath": "backend/proto/pyproject.toml",
+      "contentHash": "6f768d8c1d39ad3aaf3054ebe71bd18d20e9db10a98a5d4c6b9e318dd6a55520",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/README.md": {
+      "filePath": "backend/proto/README.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/scripts/gen_init_py.sh": {
+      "filePath": "backend/proto/scripts/gen_init_py.sh",
+      "contentHash": "6cd9b2dca70d59837bfbf70470b75b489a25e0df82d1a6ba8096495a6162212c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/ecommerce/brand/v1/brand.proto": {
+      "filePath": "backend/proto/src/ecommerce/brand/v1/brand.proto",
+      "contentHash": "3c8ee6781195028450d42b17ec8f32d65b411c62dca5b4ea6291dee82b88c6a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/ecommerce/category/v1/category.proto": {
+      "filePath": "backend/proto/src/ecommerce/category/v1/category.proto",
+      "contentHash": "6e0542ec87feba0addd377b4ec4909ba6806981b533306bdc855950697a2860a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/ecommerce/common/v1/common.proto": {
+      "filePath": "backend/proto/src/ecommerce/common/v1/common.proto",
+      "contentHash": "3133461c0f6c1ba1ac327ad1deaf015f90826d74f1fefc46ed60a4530aa4af32",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/ecommerce/products/v1/product.proto": {
+      "filePath": "backend/proto/src/ecommerce/products/v1/product.proto",
+      "contentHash": "a460bfe48b8bd3ac48bd9030b0b84372507e977b30eae1fa43fe198ff57d3d58",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/ecommerce/users/v1/user.proto": {
+      "filePath": "backend/proto/src/ecommerce/users/v1/user.proto",
+      "contentHash": "74f5e62b25624b0f309719220d344976746d77e5574fd2b503bdf0d4776cd014",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/__init__.py": {
+      "filePath": "backend/proto/src/gen/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/brand/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/brand/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/brand/v1/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/brand/v1/__init__.py",
+      "contentHash": "0fb897fd64a240e543dacc4e4427f0396efa3eeff6cfba5f77defdbe0edba877",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": ".brand_pb2",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": ".brand_pb2_grpc",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/brand/v1/brand_pb2_grpc.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/brand/v1/brand_pb2_grpc.py",
+      "contentHash": "30ae99463f3d4b45bc8ea2fe6bbe88dbb174697afc8c57a020083a468586c7a9",
+      "functions": [
+        {
+          "name": "add_BrandServiceServicer_to_server",
+          "params": [
+            "servicer",
+            "server"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "BrandServiceStub",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "BrandServiceServicer",
+          "methods": [
+            "GetBrandDetail",
+            "GetBrandList"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "BrandService",
+          "methods": [
+            "GetBrandDetail",
+            "GetBrandList"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 56
+        }
+      ],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1",
+          "specifiers": [
+            "ecommerce_dot_brand_dot_v1_dot_brand__pb2"
+          ]
+        }
+      ],
+      "exports": [
+        "BrandServiceStub",
+        "BrandServiceServicer",
+        "add_BrandServiceServicer_to_server",
+        "BrandService"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/brand/v1/brand_pb2.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/brand/v1/brand_pb2.py",
+      "contentHash": "611b2a2df28511ff9b9dc17b788c7fe5fca91ac5497ce1bb44de9f851fb42e65",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor_pool"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_runtime_version"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_symbol_database"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_builder"
+          ]
+        },
+        {
+          "source": "ecommerce.common.v1",
+          "specifiers": [
+            "ecommerce_dot_common_dot_v1_dot_common__pb2"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/brand/v1/brand_pb2.pyi": {
+      "filePath": "backend/proto/src/gen/ecommerce/brand/v1/brand_pb2.pyi",
+      "contentHash": "6ce989d1e71ecb2664f3b4715430358f7c742a51aa6e7243827c92f2c481f4da",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Brand",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "NAME_FIELD_NUMBER",
+            "SLUG_FIELD_NUMBER",
+            "LOGO_URL_FIELD_NUMBER",
+            "CREATED_AT_FIELD_NUMBER",
+            "id",
+            "name",
+            "slug",
+            "logo_url",
+            "created_at"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "GetBrandDetailResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "NAME_FIELD_NUMBER",
+            "SLUG_FIELD_NUMBER",
+            "LOGO_URL_FIELD_NUMBER",
+            "CREATED_AT_FIELD_NUMBER",
+            "id",
+            "name",
+            "slug",
+            "logo_url",
+            "created_at"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "GetBrandDetailRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "BRAND_ID_FIELD_NUMBER",
+            "brand_id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "GetBrandListResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "BRANDS_FIELD_NUMBER",
+            "META_FIELD_NUMBER",
+            "brands",
+            "meta"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "GetBrandListRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "ecommerce.common.v1",
+          "specifiers": [
+            "_common_pb2"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_containers"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_message"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "_ClassVar",
+            "_Iterable",
+            "_Mapping",
+            "_Optional",
+            "_Union"
+          ]
+        }
+      ],
+      "exports": [
+        "Brand",
+        "GetBrandDetailResponse",
+        "GetBrandDetailRequest",
+        "GetBrandListResponse",
+        "GetBrandListRequest"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/category/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/category/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/category/v1/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/category/v1/__init__.py",
+      "contentHash": "d07e29d2a7d9a0b7761b6f1f5ac325b1b4b4640411062ea0fe7f03d464477a41",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": ".category_pb2",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": ".category_pb2_grpc",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/category/v1/category_pb2_grpc.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/category/v1/category_pb2_grpc.py",
+      "contentHash": "d686e804f171693117b7d030ec4023f205c70c234c8590f6557aa8702f65fe09",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/category/v1/category_pb2.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/category/v1/category_pb2.py",
+      "contentHash": "5f3266fe46326d7adc2f388296ff84941d58ac356436e9be4314308ede887436",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor_pool"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_runtime_version"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_symbol_database"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_builder"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/category/v1/category_pb2.pyi": {
+      "filePath": "backend/proto/src/gen/ecommerce/category/v1/category_pb2.pyi",
+      "contentHash": "0bb555bb0fdb9f1a7af2a7a60f748ba0620bf879a7a3aaa4228ab797a5b6a9bf",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "_ClassVar"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/common/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/common/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/common/v1/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/common/v1/__init__.py",
+      "contentHash": "cae9cb2c1df7b4cc9af1e5e3f9a7271b673e1d3dc0afca254ec32426aebaa79e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": ".common_pb2",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": ".common_pb2_grpc",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/common/v1/common_pb2_grpc.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/common/v1/common_pb2_grpc.py",
+      "contentHash": "d686e804f171693117b7d030ec4023f205c70c234c8590f6557aa8702f65fe09",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/common/v1/common_pb2.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/common/v1/common_pb2.py",
+      "contentHash": "951b51533fd89175aed7e4bf53161f9637adfcfd5a5d899fbb95036b5a6dd9b6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor_pool"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_runtime_version"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_symbol_database"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_builder"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/common/v1/common_pb2.pyi": {
+      "filePath": "backend/proto/src/gen/ecommerce/common/v1/common_pb2.pyi",
+      "contentHash": "ca20050ccf033c611385d33ef643592a5ee0649912ad8008ac6285603f2d93dc",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Meta",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "TOTAL_COUNT_FIELD_NUMBER",
+            "total_count"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_message"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "_ClassVar",
+            "_Optional"
+          ]
+        }
+      ],
+      "exports": [
+        "Meta"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/products/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/products/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/products/v1/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/products/v1/__init__.py",
+      "contentHash": "4ea4e4b3e40835beec4143d645e70639750ee3ccc78c1d255ae59f296519beb3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": ".product_pb2",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": ".product_pb2_grpc",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/products/v1/product_pb2_grpc.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/products/v1/product_pb2_grpc.py",
+      "contentHash": "d745c0ce412c3960fa69f895e761719228cfb35d30af66a37878af6df069e9ab",
+      "functions": [
+        {
+          "name": "add_ProductServiceServicer_to_server",
+          "params": [
+            "servicer",
+            "server"
+          ],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProductServiceStub",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "ProductServiceServicer",
+          "methods": [
+            "GetProductDetail",
+            "GetProductList",
+            "CreateProduct",
+            "UpdateProduct",
+            "DeleteProduct"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "ProductService",
+          "methods": [
+            "GetProductDetail",
+            "GetProductList",
+            "CreateProduct",
+            "UpdateProduct",
+            "DeleteProduct"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 137
+        }
+      ],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "ecommerce_dot_products_dot_v1_dot_product__pb2"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductServiceStub",
+        "ProductServiceServicer",
+        "add_ProductServiceServicer_to_server",
+        "ProductService"
+      ],
+      "totalLines": 250,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/products/v1/product_pb2.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/products/v1/product_pb2.py",
+      "contentHash": "3a7e8ee269e05580299aa5097699c0781f941e6a5d54de6a79be8057f5a7ed05",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor_pool"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_runtime_version"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_symbol_database"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_builder"
+          ]
+        },
+        {
+          "source": "ecommerce.brand.v1",
+          "specifiers": [
+            "ecommerce_dot_brand_dot_v1_dot_brand__pb2"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "google_dot_protobuf_dot_struct__pb2"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/products/v1/product_pb2.pyi": {
+      "filePath": "backend/proto/src/gen/ecommerce/products/v1/product_pb2.pyi",
+      "contentHash": "d78a19fc7b37f086d4dd3cbbe0219dfaadc0a24818abf661b6e70152b3b7be2f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ProductStatus",
+          "methods": [],
+          "properties": [
+            "PRODUCT_STATUS_UNSPECIFIED",
+            "PRODUCT_STATUS_DRAFT",
+            "PRODUCT_STATUS_ARCHIVED",
+            "PRODUCT_STATUS_ACTIVE",
+            "PRODUCT_STATUS_DELETED"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Product",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "SKU_PREFIX_FIELD_NUMBER",
+            "NAME_FIELD_NUMBER",
+            "SLUG_FIELD_NUMBER",
+            "DESCRIPTION_FIELD_NUMBER",
+            "SHORT_DESC_FIELD_NUMBER",
+            "CATEGORY_ID_FIELD_NUMBER",
+            "BRAND_FIELD_NUMBER",
+            "STATUS_FIELD_NUMBER",
+            "TAGS_FIELD_NUMBER",
+            "ATTRIBUTES_FIELD_NUMBER",
+            "id",
+            "sku_prefix",
+            "name",
+            "slug",
+            "description",
+            "short_desc",
+            "category_id",
+            "brand",
+            "status",
+            "tags",
+            "attributes"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "GetProductDetailRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "PRODUCT_ID_FIELD_NUMBER",
+            "product_id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "GetProductDetailResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "SKU_PREFIX_FIELD_NUMBER",
+            "NAME_FIELD_NUMBER",
+            "SLUG_FIELD_NUMBER",
+            "DESCRIPTION_FIELD_NUMBER",
+            "SHORT_DESC_FIELD_NUMBER",
+            "CATEGORY_ID_FIELD_NUMBER",
+            "BRAND_FIELD_NUMBER",
+            "STATUS_FIELD_NUMBER",
+            "TAGS_FIELD_NUMBER",
+            "ATTRIBUTES_FIELD_NUMBER",
+            "id",
+            "sku_prefix",
+            "name",
+            "slug",
+            "description",
+            "short_desc",
+            "category_id",
+            "brand",
+            "status",
+            "tags",
+            "attributes"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "GetProductListRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "GetProductListResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "PRODUCTS_FIELD_NUMBER",
+            "TOTAL_COUNT_FIELD_NUMBER",
+            "products",
+            "total_count"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "CreateProductRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "SKU_PREFIX_FIELD_NUMBER",
+            "NAME_FIELD_NUMBER",
+            "SLUG_FIELD_NUMBER",
+            "DESCRIPTION_FIELD_NUMBER",
+            "SHORT_DESC_FIELD_NUMBER",
+            "CATEGORY_ID_FIELD_NUMBER",
+            "BRAND_ID_FIELD_NUMBER",
+            "STATUS_FIELD_NUMBER",
+            "TAGS_FIELD_NUMBER",
+            "ATTRIBUTES_FIELD_NUMBER",
+            "sku_prefix",
+            "name",
+            "slug",
+            "description",
+            "short_desc",
+            "category_id",
+            "brand_id",
+            "status",
+            "tags",
+            "attributes"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "CreateProductResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "UpdateProductRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "PRODUCT_ID_FIELD_NUMBER",
+            "SKU_PREFIX_FIELD_NUMBER",
+            "NAME_FIELD_NUMBER",
+            "SLUG_FIELD_NUMBER",
+            "DESCRIPTION_FIELD_NUMBER",
+            "SHORT_DESC_FIELD_NUMBER",
+            "CATEGORY_ID_FIELD_NUMBER",
+            "BRAND_ID_FIELD_NUMBER",
+            "STATUS_FIELD_NUMBER",
+            "TAGS_FIELD_NUMBER",
+            "ATTRIBUTES_FIELD_NUMBER",
+            "product_id",
+            "sku_prefix",
+            "name",
+            "slug",
+            "description",
+            "short_desc",
+            "category_id",
+            "brand_id",
+            "status",
+            "tags",
+            "attributes"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "UpdateProductResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "DeleteProductRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "PRODUCT_ID_FIELD_NUMBER",
+            "product_id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "DeleteProductResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "ecommerce.brand.v1",
+          "specifiers": [
+            "_brand_pb2"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_struct_pb2"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_containers"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_enum_type_wrapper"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_message"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "_ClassVar",
+            "_Iterable",
+            "_Mapping",
+            "_Optional",
+            "_Union"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductStatus",
+        "Product",
+        "GetProductDetailRequest",
+        "GetProductDetailResponse",
+        "GetProductListRequest",
+        "GetProductListResponse",
+        "CreateProductRequest",
+        "CreateProductResponse",
+        "UpdateProductRequest",
+        "UpdateProductResponse",
+        "DeleteProductRequest",
+        "DeleteProductResponse"
+      ],
+      "totalLines": 163,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/users/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/users/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/users/v1/__init__.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/users/v1/__init__.py",
+      "contentHash": "2d0e781c1c4ae292e0a5798bcd5f127757bfa805b9ab7521a28f0a0082432723",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": ".user_pb2",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": ".user_pb2_grpc",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/users/v1/user_pb2_grpc.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/users/v1/user_pb2_grpc.py",
+      "contentHash": "04e96d1f769a310467a769be151876274c635992800605c87f1350e07fc60436",
+      "functions": [
+        {
+          "name": "add_UserServiceServicer_to_server",
+          "params": [
+            "servicer",
+            "server"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "UserServiceStub",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "UserServiceServicer",
+          "methods": [
+            "GetUserList",
+            "GetUserDetail"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "UserService",
+          "methods": [
+            "GetUserList",
+            "GetUserDetail"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 56
+        }
+      ],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "ecommerce.users.v1",
+          "specifiers": [
+            "ecommerce_dot_users_dot_v1_dot_user__pb2"
+          ]
+        }
+      ],
+      "exports": [
+        "UserServiceStub",
+        "UserServiceServicer",
+        "add_UserServiceServicer_to_server",
+        "UserService"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/users/v1/user_pb2.py": {
+      "filePath": "backend/proto/src/gen/ecommerce/users/v1/user_pb2.py",
+      "contentHash": "66552066992133ae84db82b80b7b0e7c6183f157ff0a721ce5661e2ab51d52ad",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor_pool"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_runtime_version"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_symbol_database"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_builder"
+          ]
+        },
+        {
+          "source": "ecommerce.common.v1",
+          "specifiers": [
+            "ecommerce_dot_common_dot_v1_dot_common__pb2"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "ecommerce_dot_products_dot_v1_dot_product__pb2"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "backend/proto/src/gen/ecommerce/users/v1/user_pb2.pyi": {
+      "filePath": "backend/proto/src/gen/ecommerce/users/v1/user_pb2.pyi",
+      "contentHash": "1a5b4a1d7ba440e5f868dbdc5af692f7afc7c712fa4bd757b1e86b03bff04b44",
+      "functions": [],
+      "classes": [
+        {
+          "name": "User",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "EMAIL_FIELD_NUMBER",
+            "PHONE_FIELD_NUMBER",
+            "FIRST_NAME_FIELD_NUMBER",
+            "LAST_NAME_FIELD_NUMBER",
+            "STATUS_FIELD_NUMBER",
+            "EMAIL_VERIFIED_FIELD_NUMBER",
+            "PHONE_VERIFIED_FIELD_NUMBER",
+            "AVATAR_URL_FIELD_NUMBER",
+            "TIMEZONE_FIELD_NUMBER",
+            "CREATED_AT_FIELD_NUMBER",
+            "UPDATED_AT_FIELD_NUMBER",
+            "id",
+            "email",
+            "phone",
+            "first_name",
+            "last_name",
+            "status",
+            "email_verified",
+            "phone_verified",
+            "avatar_url",
+            "timezone",
+            "created_at",
+            "updated_at"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "GetUserListResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "USERS_FIELD_NUMBER",
+            "META_FIELD_NUMBER",
+            "users",
+            "meta"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "GetUserListRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "GetUserDetailRequest",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "USER_ID_FIELD_NUMBER",
+            "user_id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "GetUserDetailResponse",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [
+            "ID_FIELD_NUMBER",
+            "EMAIL_FIELD_NUMBER",
+            "PHONE_FIELD_NUMBER",
+            "FIRST_NAME_FIELD_NUMBER",
+            "LAST_NAME_FIELD_NUMBER",
+            "STATUS_FIELD_NUMBER",
+            "EMAIL_VERIFIED_FIELD_NUMBER",
+            "PHONE_VERIFIED_FIELD_NUMBER",
+            "AVATAR_URL_FIELD_NUMBER",
+            "TIMEZONE_FIELD_NUMBER",
+            "CREATED_AT_FIELD_NUMBER",
+            "UPDATED_AT_FIELD_NUMBER",
+            "id",
+            "email",
+            "phone",
+            "first_name",
+            "last_name",
+            "status",
+            "email_verified",
+            "phone_verified",
+            "avatar_url",
+            "timezone",
+            "created_at",
+            "updated_at"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "imports": [
+        {
+          "source": "ecommerce.common.v1",
+          "specifiers": [
+            "_common_pb2"
+          ]
+        },
+        {
+          "source": "ecommerce.products.v1",
+          "specifiers": [
+            "_product_pb2"
+          ]
+        },
+        {
+          "source": "google.protobuf.internal",
+          "specifiers": [
+            "_containers"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_descriptor"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "_message"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "_ClassVar",
+            "_Iterable",
+            "_Mapping",
+            "_Optional",
+            "_Union"
+          ]
+        }
+      ],
+      "exports": [
+        "User",
+        "GetUserListResponse",
+        "GetUserListRequest",
+        "GetUserDetailRequest",
+        "GetUserDetailResponse"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/.python-version": {
+      "filePath": "backend/user-service/.python-version",
+      "contentHash": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "backend/user-service/Dockerfile": {
+      "filePath": "backend/user-service/Dockerfile",
+      "contentHash": "bc4c0ab094dda568b85307f5334ffbc90212ce75ba2d1d23b67de7fb73dfdc3c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/main.py": {
+      "filePath": "backend/user-service/main.py",
+      "contentHash": "2359b3fa1f407d042f2d3848d1dc2f36368725bb48f519ca283b7c8a616ba613",
+      "functions": [
+        {
+          "name": "register",
+          "params": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "serve",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "src.registry",
+          "specifiers": [
+            "register_services"
+          ]
+        },
+        {
+          "source": "kazoo.client",
+          "specifiers": [
+            "KazooClient"
+          ]
+        }
+      ],
+      "exports": [
+        "register",
+        "serve"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/pyproject.toml": {
+      "filePath": "backend/user-service/pyproject.toml",
+      "contentHash": "218cd69db8b139863f77bbdc4c8ab6a4e3402b03343b300fb2ff703fdd768892",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/README.md": {
+      "filePath": "backend/user-service/README.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/src/core/users/models.py": {
+      "filePath": "backend/user-service/src/core/users/models.py",
+      "contentHash": "a698b73e49e2b93c054b49dd7e6da87e3d619a1ecb0a968d02193313a0d1544d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Base",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "UserStatus",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "AuthProvider",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "AddressType",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "User",
+          "methods": [],
+          "properties": [
+            "id",
+            "email",
+            "phone",
+            "password_hash",
+            "first_name",
+            "last_name",
+            "status",
+            "email_verified",
+            "phone_verified",
+            "auth_provider",
+            "provider_user_id",
+            "avatar_url",
+            "locale",
+            "timezone",
+            "failed_login_count",
+            "locked_until",
+            "last_login_at",
+            "created_at",
+            "updated_at",
+            "deleted_at",
+            "addresses",
+            "email_verifications",
+            "password_reset_tokens",
+            "sessions",
+            "notification_preferences"
+          ],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "UserAddress",
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "type",
+            "is_default",
+            "label",
+            "recipient_name",
+            "line1",
+            "line2",
+            "city",
+            "state",
+            "postal_code",
+            "country_code",
+            "phone",
+            "created_at",
+            "updated_at",
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "EmailVerification",
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "token",
+            "new_email",
+            "expires_at",
+            "used_at",
+            "created_at",
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "PasswordResetToken",
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "token_hash",
+            "expires_at",
+            "used_at",
+            "ip_address",
+            "created_at",
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "UserSession",
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "refresh_token",
+            "device_info",
+            "ip_address",
+            "last_active_at",
+            "expires_at",
+            "revoked_at",
+            "created_at",
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "NotificationPreference",
+          "methods": [],
+          "properties": [
+            "user_id",
+            "email_order",
+            "email_marketing",
+            "sms_order",
+            "sms_marketing",
+            "push_order",
+            "push_marketing",
+            "updated_at",
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "enum"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "CHAR",
+            "Boolean",
+            "ForeignKey",
+            "Index",
+            "SmallInteger",
+            "String",
+            "Text",
+            "UniqueConstraint"
+          ]
+        },
+        {
+          "source": "sqlalchemy.dialects.postgresql",
+          "specifiers": [
+            "CITEXT",
+            "INET",
+            "JSONB",
+            "TIMESTAMP",
+            "UUID"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "DeclarativeBase",
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "sqlalchemy.sql",
+          "specifiers": [
+            "func"
+          ]
+        }
+      ],
+      "exports": [
+        "Base",
+        "UserStatus",
+        "AuthProvider",
+        "AddressType",
+        "User",
+        "UserAddress",
+        "EmailVerification",
+        "PasswordResetToken",
+        "UserSession",
+        "NotificationPreference"
+      ],
+      "totalLines": 294,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/src/core/users/service.py": {
+      "filePath": "backend/user-service/src/core/users/service.py",
+      "contentHash": "e40a9674c4b25d62508cb3360cc554e77af12b54aab12809adf04602a8afa23a",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserService",
+          "methods": [
+            "GetUserDetail",
+            "GetUserList"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "imports": [
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "ecommerce.users.v1",
+          "specifiers": [
+            "GetUserDetailResponse",
+            "GetUserListRequest",
+            "GetUserListResponse",
+            "User",
+            "UserServiceServicer"
+          ]
+        },
+        {
+          "source": "grpc.aio",
+          "specifiers": [
+            "ServicerContext"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "src.core.users.models",
+          "specifiers": [
+            "UserModel"
+          ]
+        },
+        {
+          "source": "src.db",
+          "specifiers": [
+            "AsyncSessionLocal"
+          ]
+        }
+      ],
+      "exports": [
+        "UserService"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/src/db.py": {
+      "filePath": "backend/user-service/src/db.py",
+      "contentHash": "c2ec0a844e89ef243c6250317bddd6749eb68814ecd8cdf4ea62eab39f668560",
+      "functions": [
+        {
+          "name": "get_db",
+          "params": [],
+          "returnType": "AsyncSession",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Base",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession",
+            "async_sessionmaker",
+            "create_async_engine"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "DeclarativeBase"
+          ]
+        }
+      ],
+      "exports": [
+        "Base",
+        "get_db"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/src/registry.py": {
+      "filePath": "backend/user-service/src/registry.py",
+      "contentHash": "7348c5064daeb406fdb6821b794c6f7489ce8509f78051d9d2c552191aabe859",
+      "functions": [
+        {
+          "name": "register_services",
+          "params": [
+            "server"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "ecommerce.users.v1",
+          "specifiers": [
+            "add_UserServiceServicer_to_server"
+          ]
+        },
+        {
+          "source": "grpc",
+          "specifiers": [
+            "grpc"
+          ]
+        },
+        {
+          "source": "src.core.users.service",
+          "specifiers": [
+            "UserService"
+          ]
+        }
+      ],
+      "exports": [
+        "register_services"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "backend/user-service/table.sql": {
+      "filePath": "backend/user-service/table.sql",
+      "contentHash": "b5b88754155d3f545b3050d3ee3472abd428d7f25f599e95891309663587a45d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 163,
+      "hasStructuralAnalysis": true
+    },
+    "backend/workers/.python-version": {
+      "filePath": "backend/workers/.python-version",
+      "contentHash": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "backend/workers/main.py": {
+      "filePath": "backend/workers/main.py",
+      "contentHash": "7cc13259b72f7e57e0fc505b2bfdda7cda8cf2c4d3deda978ef57cf9070be700",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "backend/workers/order.py": {
+      "filePath": "backend/workers/order.py",
+      "contentHash": "2f2e39be8f33bed1f130f6c89b6ada9cd01953c031195843755f94ddfd8e0a75",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pymongo",
+          "specifiers": [
+            "MongoClient"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "backend/workers/pyproject.toml": {
+      "filePath": "backend/workers/pyproject.toml",
+      "contentHash": "2991ae58ee97c0c135d4c7fcd9f0663ae0eb819639df00ff5124cf0165139c7a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "backend/workers/README.md": {
+      "filePath": "backend/workers/README.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "f0c9ed46267c94abcd5a6eceadc917406717d87919f589f2b7afd9d64dc0c299",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 145,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

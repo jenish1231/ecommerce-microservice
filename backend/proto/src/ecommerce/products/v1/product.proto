@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package ecommerce.products.v1;
+
+import "ecommerce/brand/v1/brand.proto";
+import "google/protobuf/struct.proto";
+
+enum ProductStatus {
+  PRODUCT_STATUS_UNSPECIFIED = 0;
+  PRODUCT_STATUS_DRAFT = 1;
+  PRODUCT_STATUS_ARCHIVED = 2;
+  PRODUCT_STATUS_ACTIVE = 3;
+  PRODUCT_STATUS_DELETED = 4;
+}
+
+message Product {
+  string id = 1;
+  string sku_prefix = 2;
+  string name = 3;
+  string slug = 4;
+  string description = 5;
+  string short_desc = 6;
+  string category_id = 7;
+  ecommerce.brand.v1.Brand brand = 8;
+  ProductStatus status = 9; // e.g. "draft", "published", "archived"
+  repeated string tags = 10;
+  google.protobuf.Struct attributes = 11; // e.g. {"material
+}
+
+message GetProductDetailRequest {
+  string product_id = 1;
+}
+
+message GetProductDetailResponse {
+  string id = 1;
+  string sku_prefix = 2;
+  string name = 3;
+  string slug = 4;
+  string description = 5;
+  string short_desc = 6;
+  string category_id = 7;
+  ecommerce.brand.v1.Brand brand = 8;
+  ProductStatus status = 9; // e.g. "draft", "published", "archived"
+  repeated string tags = 10;
+  google.protobuf.Struct attributes = 11; // e.g. {"material": "cotton", "color": "red"}
+}
+
+message GetProductListRequest {}
+
+message GetProductListResponse {
+  repeated GetProductDetailResponse products = 1;
+  int32 total_count = 2;
+}
+
+message CreateProductRequest {
+  string sku_prefix = 1;
+  string name = 2;
+  string slug = 3;
+  string description = 4;
+  string short_desc = 5;
+  string category_id = 6;
+  string brand_id = 7;
+  ProductStatus status = 8; // e.g. "draft", "published", "archived"
+  repeated string tags = 9;
+  google.protobuf.Struct attributes = 10; // e.g. {"material": "cotton", "color": "red"}
+}
+
+message CreateProductResponse {
+  string id = 1;
+}
+
+message UpdateProductRequest {
+  string product_id = 1;
+  string sku_prefix = 2;
+  string name = 3;
+  string slug = 4;
+  string description = 5;
+  string short_desc = 6;
+  string category_id = 7;
+  string brand_id = 8;
+  ProductStatus status = 9; // e.g. "draft", "published", "archived"
+  repeated string tags = 10;
+  google.protobuf.Struct attributes = 11; // e.g. {"material": "cotton", "color": "red"}
+}
+
+message UpdateProductResponse {}
+
+message DeleteProductRequest {
+  string product_id = 1;
+}
+
+message DeleteProductResponse {}
+
+service ProductService {
+  rpc GetProductDetail(GetProductDetailRequest) returns (GetProductDetailResponse);
+
+  rpc GetProductList(GetProductListRequest) returns (GetProductListResponse);
+
+  rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+
+  rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+}

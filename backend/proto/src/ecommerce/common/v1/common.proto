@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package ecommerce.common.v1;
+
+message Meta {
+  int32 total_count = 1;
+}
