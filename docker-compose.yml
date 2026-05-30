@@ -1,4 +1,6 @@
 services:
+  # ── Infrastructure ──────────────────────────────────────────────────────────
+
   ecom-db:
     image: postgres:16-alpine
     environment:
@@ -31,73 +33,43 @@ services:
     image: zookeeper
     restart: always
     ports:
-      - 2181:2181
+      - "2181:2181"
     environment:
       ZOO_MY_ID: 1
-
-  # product-service:
-  #   build:
-  #     context: ./backend
-  #     dockerfile: product-service/Dockerfile
-  #     target: dev
-  #   environment:
-  #     DATABASE_URL: postgresql+asyncpg://postgres:postgres@ecom-db:5432/ecom-db
-  #   ports:
-  #     - "50051:50051"
-  #   depends_on:
-  #     ecom-db:
-  #       condition: service_healthy
-  #   develop:
-  #     watch:
-  #       - action: sync
-  #         path: ./backend/product-service
-  #         target: /app/product-service
-  #
-  # user-service:
-  #   build:
-  #     context: ./backend
-  #     dockerfile: user-service/Dockerfile
-  #     target: dev
-  #   environment:
-  #     DATABASE_URL: postgresql+asyncpg://postgres:postgres@ecom-db:5432/ecom-db
-  #   ports:
-  #     - "50052:50052"
-  #   depends_on:
-  #     ecom-db:
-  #       condition: service_healthy
-  #   develop:
-  #     watch:
-  #       - action: sync
-  #         path: ./backend/user-service
-  #         target: /app/user-service
+    healthcheck:
+      test: ["CMD", "zkServer.sh", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
 
   kafka:
     image: apache/kafka:latest
     container_name: kafka
     ports:
-      - "9092:9092"
+      - "9092:9092"   # host access
     environment:
-      # Use a static ID for the node
       KAFKA_NODE_ID: 1
-      # Define the process roles (combined controller and broker for local dev)
-      KAFKA_PROCESS_ROLES: 'broker,controller'
-      # Configure listeners: 
-      # - CONTROLLER for internal cluster management
-      # - PLAINTEXT for your Python code to connect to localhost:9092
-      KAFKA_LISTENERS: 'PLAINTEXT://:9092,CONTROLLER://:9093'
-      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://localhost:9092'
-      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT'
-      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@localhost:9093'
-      # Metadata management
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      # Two listeners: PLAINTEXT_HOST for the host machine, PLAINTEXT_INTERNAL for containers
+      KAFKA_LISTENERS: "PLAINTEXT_HOST://:9092,PLAINTEXT_INTERNAL://:9094,CONTROLLER://:9093"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT_HOST://localhost:9092,PLAINTEXT_INTERNAL://kafka:9094"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT_INTERNAL"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@localhost:9093"
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      # Data storage location inside the container
-      KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
-      # Required Cluster ID for KRaft mode
-      CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
+      KAFKA_LOG_DIRS: "/tmp/kraft-combined-logs"
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 9092 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -106,7 +78,10 @@ services:
       - "8080:8080"
     environment:
       KAFKA_CLUSTERS_0_NAME: local
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9094
+    depends_on:
+      kafka:
+        condition: service_healthy
 
   mongodb:
     image: mongo:7-jammy
@@ -137,6 +112,242 @@ services:
     depends_on:
       mongodb:
         condition: service_healthy
+
+  # ── DB init (runs once, creates all schemas and tables) ─────────────────────
+
+  db-init:
+    image: postgres:16-alpine
+    depends_on:
+      ecom-db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: postgres
+    volumes:
+      - ./backend/db-init/init.sh:/init.sh:ro
+      - ./backend/product-service/table.sql:/sql/product-tables.sql:ro
+      - ./backend/product-service/seed.sql:/sql/product-seed.sql:ro
+      - ./backend/user-service/table.sql:/sql/user-tables.sql:ro
+      - ./backend/order-service/table.sql:/sql/order-tables.sql:ro
+      - ./backend/inventory-service/table.sql:/sql/inventory-tables.sql:ro
+      - ./backend/inventory-service/seed.sql:/sql/inventory-seed.sql:ro
+    command: ["sh", "/init.sh"]
+    restart: on-failure
+
+  # ── gRPC services ────────────────────────────────────────────────────────────
+
+  product-service:
+    build:
+      context: ./backend
+      dockerfile: product-service/Dockerfile
+      target: dev
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@ecom-db:5432/ecom-db
+      ZOOKEEPER_HOST: zookeeper:2181
+      SERVICE_HOST: product-service
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9094
+    ports:
+      - "50051:50051"
+    depends_on:
+      ecom-db:
+        condition: service_healthy
+      zookeeper:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/product-service
+          target: /app/product-service
+
+  user-service:
+    build:
+      context: ./backend
+      dockerfile: user-service/Dockerfile
+      target: dev
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@ecom-db:5432/ecom-db
+      ZOOKEEPER_HOST: zookeeper:2181
+      SERVICE_HOST: user-service
+    ports:
+      - "50052:50052"
+    depends_on:
+      ecom-db:
+        condition: service_healthy
+      zookeeper:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/user-service
+          target: /app/user-service
+
+  order-service:
+    build:
+      context: ./backend
+      dockerfile: order-service/Dockerfile
+      target: dev
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@ecom-db:5432/ecom-db
+      ZOOKEEPER_HOST: zookeeper:2181
+      SERVICE_HOST: order-service
+    ports:
+      - "50053:50053"
+    depends_on:
+      ecom-db:
+        condition: service_healthy
+      zookeeper:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/order-service
+          target: /app/order-service
+
+  inventory-service:
+    build:
+      context: ./backend
+      dockerfile: inventory-service/Dockerfile
+      target: dev
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@ecom-db:5432/ecom-db
+      ZOOKEEPER_HOST: zookeeper:2181
+      SERVICE_HOST: inventory-service
+    ports:
+      - "50054:50054"
+    depends_on:
+      ecom-db:
+        condition: service_healthy
+      zookeeper:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/inventory-service
+          target: /app/inventory-service
+
+  payment-service:
+    build:
+      context: ./backend
+      dockerfile: payment-service/Dockerfile
+      target: dev
+    environment:
+      ZOOKEEPER_HOST: zookeeper:2181
+      SERVICE_HOST: payment-service
+    ports:
+      - "50055:50055"
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/payment-service
+          target: /app/payment-service
+
+  checkout-service:
+    build:
+      context: ./backend
+      dockerfile: checkout-service/Dockerfile
+      target: dev
+    environment:
+      ZOOKEEPER_HOST: zookeeper:2181
+      SERVICE_HOST: checkout-service
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9094
+    ports:
+      - "50056:50056"
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      order-service:
+        condition: service_started
+      inventory-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/checkout-service
+          target: /app/checkout-service
+
+  gateway:
+    build:
+      context: ./backend
+      dockerfile: gateway/Dockerfile
+      target: dev
+    environment:
+      ZOOKEEPER_HOST: zookeeper:2181
+      FRONTEND_URL: "http://localhost:3000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+      product-service:
+        condition: service_started
+      user-service:
+        condition: service_started
+      checkout-service:
+        condition: service_started
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/gateway
+          target: /app/gateway
+
+  # ── CQRS worker ──────────────────────────────────────────────────────────────
+
+  workers:
+    build:
+      context: ./backend/workers
+      dockerfile: Dockerfile
+      target: dev
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9094
+      MONGODB_URL: mongodb://mongo:mongo@mongodb:27017/
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/workers
+          target: /app
+
+  # ── Frontend ─────────────────────────────────────────────────────────────────
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: dev
+    environment:
+      NEXT_PUBLIC_GATEWAY_URL: "http://localhost:8000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+        - action: sync
+          path: ./frontend/public
+          target: /app/public
 
 volumes:
   postgres_data:

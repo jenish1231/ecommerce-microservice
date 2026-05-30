@@ -1,12 +1,15 @@
 import json
 import asyncio
+import os
 import grpc
 
 from src.registry import register_services
 from kazoo.client import KazooClient
 
+ZOOKEEPER_HOST = os.environ.get("ZOOKEEPER_HOST", "localhost:2181")
+SERVICE_HOST = os.environ.get("SERVICE_HOST", "0.0.0.0")
 
-zk = KazooClient()
+zk = KazooClient(hosts=ZOOKEEPER_HOST)
 zk.start()
 
 SERVICE_NAME = "payment-service"
@@ -18,7 +21,7 @@ def register():
 
     data = json.dumps(
         {
-            "host": SERVICE_ADDRESS.split(":")[0],
+            "host": SERVICE_HOST,
             "port": SERVICE_ADDRESS.split(":")[1],
         }
     ).encode("utf-8")

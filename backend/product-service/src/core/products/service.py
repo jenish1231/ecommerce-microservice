@@ -1,4 +1,5 @@
 import json
+import os
 import time
 from ecommerce.brand.v1 import Brand
 from ecommerce.products.v1 import (
@@ -29,7 +30,8 @@ from mercator import ProtoMapping, ProtoKey
 
 from confluent_kafka import Producer
 
-config = {"bootstrap.servers": "localhost:9092"}
+KAFKA_BOOTSTRAP_SERVERS = os.environ.get("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
+config = {"bootstrap.servers": KAFKA_BOOTSTRAP_SERVERS}
 p = Producer(config)
 
 

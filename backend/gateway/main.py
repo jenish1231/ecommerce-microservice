@@ -1,4 +1,6 @@
+import asyncio
 import json
+import os
 from collections import defaultdict
 from contextlib import asynccontextmanager
 
@@ -10,12 +12,27 @@ from routers import brands, users, products, orders
 
 from kazoo.client import KazooClient
 
-zk = KazooClient()
+ZOOKEEPER_HOST = os.environ.get("ZOOKEEPER_HOST", "localhost:2181")
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+
+zk = KazooClient(hosts=ZOOKEEPER_HOST)
 zk.start()
 
-ZK_HOSTS = "127.0.0.1:2181"
-
 service_addresses = defaultdict(list)
+
+_REQUIRED_SERVICES = ["product-service", "user-service", "checkout-service"]
+
+
+async def wait_for_services(timeout: float = 30.0) -> None:
+    """Block until all required downstream services are discovered in Zookeeper."""
+    deadline = asyncio.get_event_loop().time() + timeout
+    while True:
+        if all(len(service_addresses.get(s, [])) > 0 for s in _REQUIRED_SERVICES):
+            return
+        if asyncio.get_event_loop().time() > deadline:
+            missing = [s for s in _REQUIRED_SERVICES if not service_addresses.get(s)]
+            raise RuntimeError(f"Timed out waiting for services: {missing}")
+        await asyncio.sleep(0.5)
 
 
 def watch_instance_changes(service_name):
@@ -49,6 +66,7 @@ def sync_services(children):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    await wait_for_services()
     await open_channels(service_addresses)
     yield
     await close_channels()
@@ -58,7 +76,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[FRONTEND_URL],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
