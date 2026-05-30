@@ -7,28 +7,28 @@
 
 | #  | Task                                      | Status           | Notes |
 |----|-------------------------------------------|------------------|-------|
-| 1  | Define proto contracts                    | ⬜ Not started   | |
-| 2  | Implement order-service (write side)      | ⬜ Not started   | |
-| 3  | Implement inventory-service               | ⬜ Not started   | |
-| 4  | Implement payment-service                 | ⬜ Not started   | |
-| 5  | Implement checkout-service (orchestrator) | ⬜ Not started   | |
-| 6  | Gateway: add POST /api/orders router      | ⬜ Not started   | |
-| 7  | Complete CQRS workers                     | ⬜ Not started   | |
-| 8  | Frontend: Cart state & product listing    | ⬜ Not started   | |
-| 9  | Frontend: Place Order flow                | ⬜ Not started   | |
-| 10 | Frontend: Order confirmation screen       | ⬜ Not started   | |
-| 11 | Integration smoke test                    | ⬜ Not started   | |
+| 1  | Define proto contracts                    | ✅ Done          | order, inventory, payment, checkout protos + gen |
+| 2  | Implement order-service (write side)      | ✅ Done          | Port 50053, PostgreSQL orders schema |
+| 3  | Implement inventory-service               | ✅ Done          | Port 50054, SELECT FOR UPDATE pattern |
+| 4  | Implement payment-service                 | ✅ Done          | Port 50055, mock — always succeeds |
+| 5  | Implement checkout-service (orchestrator) | ✅ Done          | Port 50056, Zookeeper discovery, Kafka producer |
+| 6  | Gateway: add POST /api/orders router      | ✅ Done          | CORS, checkout stub, orders router |
+| 7  | Complete CQRS workers                     | ✅ Done          | confluent_kafka Consumer, proper poll loop, MongoDB upserts |
+| 8  | Frontend: Cart state & product listing    | ✅ Done          | Next.js 15, Zustand cart, ProductCard, CartItem |
+| 9  | Frontend: Place Order flow                | ✅ Done          | Checkout page, user picker, POST /api/orders |
+| 10 | Frontend: Order confirmation screen       | ✅ Done          | order-success page with order_id display |
+| 11 | Integration smoke test                    | ⏭️ Deferred      | Pre-conditions: all services + MongoDB running |
 
 ## Phase Status
 
 | Phase | Name                        | Status         |
 |-------|-----------------------------|----------------|
-| 1     | Proto & Data Contracts      | ⬜ Not started |
-| 2     | gRPC Services               | ⬜ Not started |
-| 3     | checkout-service Orchestrator | ⬜ Not started |
-| 4     | Gateway Integration         | ⬜ Not started |
-| 5     | CQRS Workers                | ⬜ Not started |
-| 6     | Frontend Cart & Order UI    | ⬜ Not started |
+| 1     | Proto & Data Contracts      | ✅ Done        |
+| 2     | gRPC Services               | ✅ Done        |
+| 3     | checkout-service Orchestrator | ✅ Done        |
+| 4     | Gateway Integration         | ✅ Done        |
+| 5     | CQRS Workers                | ✅ Done        |
+| 6     | Frontend Cart & Order UI    | ✅ Done        |
 
 ## Bugs Found
 

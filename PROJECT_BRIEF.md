@@ -73,7 +73,9 @@ docs/               # Sprint plans and progress
 - Frontend: product listing, cart (Zustand), checkout, order success
 
 ## 8. Outstanding Issues / Next Sprint
-- Integration smoke tests
-- Docker Compose updates for new services
-- MongoDB service in docker-compose
-- Auth/JWT middleware
+- Integration smoke tests (requires all services + MongoDB running)
+- Docker Compose updates for new services (order/inventory/payment/checkout) + MongoDB
+- Auth/JWT middleware on gateway
+- Order history page fetching from MongoDB read model (`GET /api/orders/{user_id}`)
+- Real product variant pricing surfaced in checkout
+- `inventory-service` seed.sql: replace dummy UUIDs with real product IDs
