@@ -1,5 +1,9 @@
+from order import run_order_consumer
+
+
 def main():
-    print("Hello from workers!")
+    print("[workers] Starting order CQRS consumer...")
+    run_order_consumer()
 
 
 if __name__ == "__main__":
