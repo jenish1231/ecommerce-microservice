@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package ecommerce.inventory.v1;
+
+service InventoryService {
+  rpc ReserveInventory(ReserveInventoryRequest) returns (ReserveInventoryResponse);
+  rpc ReleaseInventory(ReleaseInventoryRequest) returns (ReleaseInventoryResponse);
+}
+
+message InventoryItem {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message ReserveInventoryRequest {
+  string order_id = 1;
+  repeated InventoryItem items = 2;
+}
+
+message ReserveInventoryResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ReleaseInventoryRequest {
+  string order_id = 1;
+  repeated InventoryItem items = 2;
+}
+
+message ReleaseInventoryResponse {
+  bool success = 1;
+}

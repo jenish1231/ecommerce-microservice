@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package ecommerce.checkout.v1;
+
+service CheckoutService {
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
+}
+
+message OrderItem {
+  string product_id = 1;
+  int32 quantity = 2;
+  double unit_price = 3;
+}
+
+message PlaceOrderRequest {
+  string user_id = 1;
+  repeated OrderItem items = 2;
+}
+
+message PlaceOrderResponse {
+  string order_id = 1;
+  string status = 2;
+}
