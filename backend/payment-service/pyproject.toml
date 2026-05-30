@@ -1,0 +1,16 @@
+[project]
+name = "payment-service"
+version = "0.1.0"
+description = "Payment processing gRPC service (mock)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "ecommerce",
+    "grpcio>=1.80.0",
+    "grpcio-tools>=1.80.0",
+    "kazoo>=2.11.0",
+    "watchdog[watchmedo]>=6.0.0",
+]
+
+[tool.uv.sources]
+ecommerce = { path = "../proto", editable = true }
