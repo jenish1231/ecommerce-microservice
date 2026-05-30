@@ -3,9 +3,10 @@ from collections import defaultdict
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from starlette.middleware.cors import CORSMiddleware
 
 from grpc_clients import open_channels, close_channels
-from routers import brands, users, products
+from routers import brands, users, products, orders
 
 from kazoo.client import KazooClient
 
@@ -55,6 +56,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(brands.router)
 app.include_router(users.router)
 app.include_router(products.router)
+app.include_router(orders.router)
